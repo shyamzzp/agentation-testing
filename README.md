@@ -1,14 +1,16 @@
-# shyamzzp Agentation Localserver Test (3001)
+# shyamzzp Agentation Localserver Test (Split Ports)
 
-This repository is initialized to test **Agentation** with a local webhook receiver on port `3001`.
+This repository is initialized to test **Agentation** with separate frontend and webhook ports.
 
 ## What is set up
 
 - React + Vite app with `agentation` installed (`devDependency`)
 - `<Agentation />` mounted in `src/App.jsx`
-- Webhook target configured to `http://localhost:3001/webhooks/agentation`
-- Local Express webhook server in `server/webhook-server.js`
+- Webhook target configured to `http://localhost:4000/webhooks/agentation`
+- Local Express webhook server in `server/webhook-server.js` (default port `4000`)
 - Endpoint to inspect received events: `GET /webhooks/agentation/events`
+- Custom input listener endpoint: `POST /custom-input` and `GET /custom-input`
+- Vite proxy routes (`/custom-input`, `/webhooks`, `/health`) forwarded to `http://localhost:4000`
 
 ## Prerequisites
 
@@ -46,10 +48,12 @@ cp .env.example .env
 
 Default values:
 
-- `VITE_AGENTATION_WEBHOOK_URL=http://localhost:3001/webhooks/agentation`
+- `VITE_AGENTATION_WEBHOOK_URL=http://localhost:4000/webhooks/agentation`
 - `VITE_AGENTATION_SYNC_ENDPOINT` is optional
+- `VITE_CUSTOM_INPUT_ENDPOINT` is optional (defaults to `/custom-input` via Vite proxy)
+- `PORT` for webhook server is optional (defaults to `4000`)
 
-## How to test Agentation with localserver 3001
+## How to test Agentation with split ports
 
 1. Start the project: `npm run dev:all`
 2. Open the Vite app URL (usually `http://localhost:5173`)
@@ -57,7 +61,9 @@ Default values:
 4. Add one or more annotations on page elements
 5. Use Agentation submit/send action in the toolbar
 6. Verify webhook logs in the `dev:webhook` terminal
-7. Confirm payloads were captured at `http://localhost:3001/webhooks/agentation/events`
+7. Confirm payloads were captured at `http://localhost:4000/webhooks/agentation/events`
+8. Enter text in the **Custom Input Listener** card on `http://localhost:5173`
+9. Confirm input appears in the in-page latest entries list and at `http://localhost:4000/custom-input`
 
 ## Useful references
 
