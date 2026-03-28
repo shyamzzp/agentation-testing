@@ -1,0 +1,33 @@
+:root {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #12222f;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, #e0f2fe 0%, transparent 40%),
+    radial-gradient(circle at top right, #cffafe 0%, transparent 34%),
+    #f8fafc;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
